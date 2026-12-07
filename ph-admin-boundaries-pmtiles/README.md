@@ -19,7 +19,7 @@ The converted dataset is published on Hugging Face:
 | `adm4` | Barangay | 42,048 | 8–14 | `adm4_name`, `adm4_pcode`, `adm4_ref_name`, `adm3_*`, `adm2_*`, `adm1_*`, `adm0_*` (name and pcode), `area_sqkm`, `center_lat`, `center_lon`, `lang` |
 
 Every layer also carries `valid_on` (`YYYY/MM/DD` string), `version`, and `valid_to` where the source has a value. In
-this release `valid_on` is `2025/02/13` and `version` is `v03`. `valid_to` is empty for every area except the country.
+this release `valid_on` is `2025/02/13` (`2018/03/26` for `adm0`) and `version` is `v03`. `valid_to` is empty for every area except the country.
 
 All source attributes are kept; none are filtered out. The source also defines alternate-language names
 (`*_name1`–`*_name3`) and `lang1`–`lang3`, but they are empty for every feature in this release, and tippecanoe omits
