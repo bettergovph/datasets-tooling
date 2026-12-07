@@ -9,6 +9,7 @@ vector tile format that can be hosted on static storage and read with HTTP range
 |---|---|---|---|---|
 | [`project-noah-hazard-maps-pmtiles`](project-noah-hazard-maps-pmtiles/) | `noah_hazard_maps.pmtiles` | 9 | Project NOAH hazard map shapefiles (~575 ZIPs, ~95 GB) | [project-noah-hazard-maps](https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps) |
 | [`ph-osm-pmtiles`](ph-osm-pmtiles/) | `ph_osm.pmtiles` | 12 | HOT OpenStreetMap exports for the Philippines (12 PMTiles, ~939 MB) | [ph-osm-pmtiles](https://huggingface.co/datasets/bettergovph/ph-osm-pmtiles) |
+| [`ph-admin-boundaries-pmtiles`](ph-admin-boundaries-pmtiles/) | `ph_admin_boundaries.pmtiles` | 5 | OCHA COD-AB Philippines boundaries, admin levels 0–4 (geodatabase, 361 MB) | [ph-admin-boundaries-pmtiles](https://huggingface.co/datasets/bettergovph/ph-admin-boundaries-pmtiles) |
 
 ### project-noah-hazard-maps-pmtiles
 
@@ -31,6 +32,17 @@ Airports, buildings, roads, health facilities and 8 other OpenStreetMap themes.
   archives)
 - **Image:** `alpine` with tippecanoe built in a throwaway stage and the `pmtiles` CLI
 - **Dataset:** [bettergovph/ph-osm-pmtiles](https://huggingface.co/datasets/bettergovph/ph-osm-pmtiles) on Hugging Face
+
+### ph-admin-boundaries-pmtiles
+
+Country, region, province, municipality and barangay boundaries (admin levels 0–4).
+
+- **Input:** [OCHA COD-AB Philippines](https://data.humdata.org/dataset/cod-ab-phl) geodatabase from HDX
+- **Method:** `ogr2ogr` streams each admin level into `tippecanoe`, one process per level, then `tile-join` merges
+  them into one file; all source attributes are kept
+- **Image:** `ghcr.io/osgeo/gdal` with `tippecanoe` built in a throwaway stage and the `pmtiles` CLI
+- **Dataset:** [bettergovph/ph-admin-boundaries-pmtiles](https://huggingface.co/datasets/bettergovph/ph-admin-boundaries-pmtiles) on Hugging Face
+- **License:** CC BY 3.0 IGO
 
 ## Common layout
 

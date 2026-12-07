@@ -1,0 +1,5 @@
+source/
+layers/
+*.pmtiles
+*.pmtiles.part
+*.pmtiles.tmp
