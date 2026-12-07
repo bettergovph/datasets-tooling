@@ -6,6 +6,7 @@ layer.
 
 - **Input:** 12 PMTiles files (~939 MB), listed in [`hot_pmtiles_urls.txt`](hot_pmtiles_urls.txt)
 - **Output:** `ph_osm.pmtiles` (~946 MB), z0–z15, 12 layers
+- **Dataset:** [bettergovph/ph-osm-pmtiles](https://huggingface.co/datasets/bettergovph/ph-osm-pmtiles) on Hugging Face
 
 | Layer | Dataset | Source size | Max zoom |
 |---|---|---|---|
